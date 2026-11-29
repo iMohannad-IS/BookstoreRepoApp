@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab10_part1.Page1"
+             Title="Page 1">
+
+    <ScrollView>
+        <StackLayout Padding="10" Spacing="12">
+            <CollectionView x:Name="collView"
+                            SelectionChanged="OnCollectionViewSelectionChanged"
+                            SelectionMode="Single"
+                            HeightRequest="120"
+                            HorizontalOptions="Center">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="8" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="5" RowDefinitions="70,35" ColumnDefinitions="95">
+                            <Border Grid.Row="0"
+                                    HeightRequest="60"
+                                    WidthRequest="60"
+                                    StrokeShape="RoundRectangle 30"
+                                    HorizontalOptions="Center">
+                                <Image Source="{Binding ImageUrl}"
+                                       Aspect="AspectFill"
+                                       HeightRequest="60"
+                                       WidthRequest="60" />
+                            </Border>
+                            <Label Grid.Row="1"
+                                   Text="{Binding cataTitle}"
+                                   FontAttributes="Italic"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <ListView x:Name="myListView"
+                      HasUnevenRows="True"
+                      SelectionMode="Single"
+                      ItemSelected="myListView_ItemSelected">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Padding="10" Spacing="6" VerticalOptions="Center" HorizontalOptions="Center">
+                                <Image Source="{Binding ImageUrl}"
+                                       HeightRequest="70"
+                                       WidthRequest="70"
+                                       Aspect="AspectFit" />
+                                <Label Text="{Binding Price, StringFormat='{0} SR'}"
+                                       HorizontalOptions="Center"
+                                       TextColor="#E61C1C"
+                                       FontAttributes="Bold" />
+                                <Label Text="{Binding Title}"
+                                       HorizontalOptions="Center" />
+                                <Image Source="keybord.webp"
+                                       HeightRequest="36"
+                                       WidthRequest="70"
+                                       Aspect="AspectFit" />
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>
